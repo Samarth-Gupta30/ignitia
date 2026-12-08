@@ -1,4 +1,3 @@
-
 # Stage 1: Build React frontend
 FROM node:22-alpine AS build
 
@@ -18,7 +17,12 @@ RUN npm run build
 # Stage 2: Serve frontend using Nginx
 FROM nginx:alpine AS production
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Defaults keep local docker compose working; Render overrides these
+ENV PORT=80
+ENV BACKEND_URL=http://backend:5000
+ENV BACKEND_HOST=backend
+
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80
