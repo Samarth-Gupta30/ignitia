@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #fff5db;
+  background: #07060d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #07060d;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+::selection {
+  background: #e7b83f;
+  color: #07060d;
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-5 md:px-10;
+  }
+
+  /* Animated Liquid Gold Foil Typography */
+  .gold-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(
+      110deg,
+      #a67312 0%,
+      #e7b83f 20%,
+      #fff8d6 36%,
+      #e7b83f 50%,
+      #f59e0b 65%,
+      #fff3b0 80%,
+      #a67312 100%
+    );
+    background-size: 250% 100%;
+    animation: shimmer 5s linear infinite;
+    filter: drop-shadow(0 2px 18px rgba(231, 184, 63, 0.25));
+  }
+
+  /* Static bright gold text for smaller labels where readability matters */
+  .gold-text-crisp {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(120deg, #d49b22, #fff3b0, #e7b83f);
+  }
+
+  .gold-border {
+    border: 1px solid rgba(231, 184, 63, 0.38);
+  }
+
+  /* Royal Indo-Disco Glass Surface */
+  .glass-card {
+    position: relative;
+    background: linear-gradient(
+      155deg,
+      rgba(28, 20, 48, 0.72) 0%,
+      rgba(12, 10, 22, 0.88) 55%,
+      rgba(26, 13, 28, 0.78) 100%
+    );
+    border: 1px solid rgba(231, 184, 63, 0.28);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 240, 179, 0.14);
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(255, 224, 138, 0.65);
+    box-shadow:
+      0 22px 55px rgba(0, 0, 0, 0.65),
+      0 0 32px rgba(231, 184, 63, 0.2),
+      inset 0 1px 0 rgba(255, 243, 184, 0.3);
+  }
+
+  /* Flashing Specular Gold Button */
+  .gold-button {
+    @apply relative overflow-hidden px-7 py-3.5 rounded-full font-extrabold text-black tracking-wide inline-flex items-center justify-center;
+    background: linear-gradient(
+      115deg,
+      #b98016 0%,
+      #e7b83f 28%,
+      #fff5c0 50%,
+      #e7b83f 72%,
+      #c98a14 100%
+    );
+    background-size: 220% 100%;
+    box-shadow:
+      0 0 25px rgba(231, 184, 63, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    transition: all 0.35s ease;
+  }
+
+  .gold-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.72),
+      transparent
+    );
+    transform: translateX(-160%) skewX(-25deg);
+    animation: flashGlint 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .gold-button:hover {
+    background-position: 100% 0;
+    box-shadow:
+      0 0 36px rgba(255, 224, 138, 0.65),
+      0 0 65px rgba(239, 91, 36, 0.3);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .gold-button:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  /* Secondary Royal Festive Button */
+  .royal-button {
+    @apply relative overflow-hidden px-7 py-3.5 rounded-full font-semibold tracking-wide inline-flex items-center justify-center text-ignitia-cream;
+    background: rgba(214, 31, 90, 0.14);
+    border: 1px solid rgba(231, 184, 63, 0.45);
+    box-shadow: inset 0 0 18px rgba(214, 31, 90, 0.18);
+    transition: all 0.3s ease;
+  }
+
+  .royal-button:hover {
+    border-color: #fff0b3;
+    background: rgba(214, 31, 90, 0.28);
+    box-shadow:
+      0 0 28px rgba(214, 31, 90, 0.35),
+      0 0 18px rgba(231, 184, 63, 0.25);
+    transform: translateY(-2px);
+  }
+}
+
+/* Rich Indo-Disco Radial Atmosphere */
+.disco-background {
+  background-color: #07060d;
+  background-image:
+    radial-gradient(ellipse at 12% 14%, rgba(214, 31, 90, 0.22), transparent 38%),
+    radial-gradient(ellipse at 88% 22%, rgba(10, 163, 154, 0.18), transparent 38%),
+    radial-gradient(ellipse at 78% 72%, rgba(239, 91, 36, 0.16), transparent 40%),
+    radial-gradient(ellipse at 50% 45%, rgba(91, 40, 127, 0.24), transparent 55%),
+    radial-gradient(ellipse at 50% 96%, rgba(231, 184, 63, 0.14), transparent 45%);
+}
+
+/* Ornate Poster Frame with Double Gold Edge */
+.poster-frame {
+  border: 2px solid rgba(231, 184, 63, 0.65);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(231, 184, 63, 0.22),
+    inset 0 0 0 4px rgba(7, 6, 13, 0.85);
+}
+
+/* Flashing sweep overlay utility for cards/badges */
+.flash-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 240, 179, 0.22),
+    transparent
+  );
+  transform: translateX(-180%) skewX(-24deg);
+  transition: transform 0.85s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flash-sheen:hover::before {
+  transform: translateX(260%) skewX(-24deg);
+}
+
+/* Subtle decorative Indian scalloped / dotted divider */
+.festive-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 31, 90, 0.6) 20%,
+    rgba(255, 224, 138, 0.9) 50%,
+    rgba(10, 163, 154, 0.6) 80%,
+    transparent 100%
+  );
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #ignitia-ticket,
+  #ignitia-ticket * {
+    visibility: visible;
+  }
+
+  #ignitia-ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #111;
+    color: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
