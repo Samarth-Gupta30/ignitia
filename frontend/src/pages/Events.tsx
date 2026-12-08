@@ -1,8 +1,11 @@
+
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate, useParams } from "react-router-dom";
 import EventCard from "../components/events/EventCard";
 import FestiveDivider from "../components/brand/FestiveDivider";
-import { events } from "../data/events";
+import { fetchEvents } from "../lib/events";
+import type { FestEvent } from "../types";
 
 const filters = [
   "all",
@@ -18,6 +21,41 @@ export default function Events() {
   const navigate = useNavigate();
 
   const active = category || "all";
+
+  const [events, setEvents] = useState<FestEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadEvents() {
+      try {
+        const data = await fetchEvents();
+
+        if (isActive) {
+          setEvents(data);
+          setError("");
+        }
+      } catch (err) {
+        if (isActive) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to load events."
+          );
+        }
+      } finally {
+        if (isActive) setLoading(false);
+      }
+    }
+
+    void loadEvents();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const filteredEvents =
     active === "all"
@@ -49,6 +87,7 @@ export default function Events() {
       <div className="flex flex-wrap justify-center gap-3 mb-14">
         {filters.map((filter) => {
           const isSelected = active === filter;
+
           return (
             <button
               key={filter}
@@ -65,21 +104,33 @@ export default function Events() {
         })}
       </div>
 
-      <motion.div
-        layout
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"
-      >
-        {filteredEvents.map((event) => (
-          <motion.div layout key={event.id}>
-            <EventCard event={event} />
-          </motion.div>
-        ))}
-      </motion.div>
-
-      {filteredEvents.length === 0 && (
-        <p className="text-center text-white/50 py-20">
-          No events available in this category.
+      {loading ? (
+        <p className="text-center text-white/60 py-20">
+          Loading events...
         </p>
+      ) : error ? (
+        <p className="text-center text-red-400 py-20">
+          {error}
+        </p>
+      ) : (
+        <>
+          <motion.div
+            layout
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"
+          >
+            {filteredEvents.map((event) => (
+              <motion.div layout key={event.id}>
+                <EventCard event={event} />
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {filteredEvents.length === 0 && (
+            <p className="text-center text-white/50 py-20">
+              No events available in this category.
+            </p>
+          )}
+        </>
       )}
     </div>
   );

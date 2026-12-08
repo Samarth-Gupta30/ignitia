@@ -1,3 +1,5 @@
+
+import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -9,15 +11,63 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
-import { events } from "../data/events";
+import { fetchEventById } from "../lib/events";
+import type { FestEvent } from "../types";
 import IgnitiaLogo from "../components/brand/IgnitiaLogo";
 
 export default function EventDetail() {
   const { eventId } = useParams();
 
-  const event = events.find((item) => item.id === eventId);
+  const [event, setEvent] = useState<FestEvent | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  if (!event) {
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadEvent() {
+      if (!eventId) {
+        setError("Event ID is missing.");
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const data = await fetchEventById(eventId);
+
+        if (isActive) {
+          setEvent(data);
+          setError("");
+        }
+      } catch (err) {
+        if (isActive) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to load event."
+          );
+        }
+      } finally {
+        if (isActive) setLoading(false);
+      }
+    }
+
+    void loadEvent();
+
+    return () => {
+      isActive = false;
+    };
+  }, [eventId]);
+
+  if (loading) {
+    return (
+      <div className="section-container py-24 text-center text-white/60">
+        Loading event...
+      </div>
+    );
+  }
+
+  if (error || !event) {
     return <Navigate to="/events" replace />;
   }
 
