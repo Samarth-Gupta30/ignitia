@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
+
 import {
   CalendarDays,
   Clock,
@@ -11,9 +12,10 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
+
+import IgnitiaLogo from "../components/brand/IgnitiaLogo";
 import { fetchEventById } from "../lib/events";
 import type { FestEvent } from "../types";
-import IgnitiaLogo from "../components/brand/IgnitiaLogo";
 
 export default function EventDetail() {
   const { eventId } = useParams();
@@ -33,11 +35,14 @@ export default function EventDetail() {
       }
 
       try {
+        setLoading(true);
+        setError("");
+        setEvent(null);
+
         const data = await fetchEventById(eventId);
 
         if (isActive) {
           setEvent(data);
-          setError("");
         }
       } catch (err) {
         if (isActive) {
@@ -48,11 +53,13 @@ export default function EventDetail() {
           );
         }
       } finally {
-        if (isActive) setLoading(false);
+        if (isActive) {
+          setLoading(false);
+        }
       }
     }
 
-    void loadEvent();
+    loadEvent();
 
     return () => {
       isActive = false;
@@ -62,13 +69,23 @@ export default function EventDetail() {
   if (loading) {
     return (
       <div className="section-container py-24 text-center text-white/60">
-        Loading event...
+        Loading event details...
       </div>
     );
   }
 
   if (error || !event) {
-    return <Navigate to="/events" replace />;
+    return (
+      <div className="section-container py-24 text-center">
+        <p className="text-rose-300 mb-6">
+          {error || "Event not found."}
+        </p>
+
+        <Link to="/events" className="gold-button">
+          Back to Events
+        </Link>
+      </div>
+    );
   }
 
   return (
@@ -99,10 +116,29 @@ export default function EventDetail() {
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 glass-card rounded-2xl p-6">
-            <Info icon={<CalendarDays />} label="Date" value={event.date} />
-            <Info icon={<Clock />} label="Time" value={event.time} />
-            <Info icon={<MapPin />} label="Venue" value={event.venue} />
-            <Info icon={<Users />} label="Team Size" value={event.teamSize} />
+            <Info
+              icon={<CalendarDays />}
+              label="Date"
+              value={event.date}
+            />
+
+            <Info
+              icon={<Clock />}
+              label="Time"
+              value={event.time}
+            />
+
+            <Info
+              icon={<MapPin />}
+              label="Venue"
+              value={event.venue}
+            />
+
+            <Info
+              icon={<Users />}
+              label="Team Size"
+              value={event.teamSize}
+            />
           </div>
         </motion.div>
 
@@ -184,7 +220,9 @@ function Info({
           {label}
         </p>
 
-        <p className="text-ignitia-cream font-medium text-sm">{value}</p>
+        <p className="text-ignitia-cream font-medium text-sm">
+          {value}
+        </p>
       </div>
     </div>
   );

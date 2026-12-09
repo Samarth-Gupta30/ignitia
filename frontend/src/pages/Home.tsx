@@ -22,51 +22,48 @@ import type { FestEvent } from "../types";
 
 export default function Home() {
   const [events, setEvents] = useState<FestEvent[]>([]);
-  const [eventsLoading, setEventsLoading] = useState(true);
-  const [eventsError, setEventsError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // Fetch featured events from PostgreSQL through the backend API.
   useEffect(() => {
-    let isActive = true;
+    let active = true;
 
     async function loadEvents() {
       try {
+        setLoading(true);
+        setError("");
+
         const data = await fetchEvents();
 
-        if (isActive) {
+        if (active) {
           setEvents(data);
-          setEventsError("");
         }
-      } catch (error) {
-        console.error("Unable to load featured events:", error);
-
-        if (isActive) {
-          setEventsError(
-            error instanceof Error
-              ? error.message
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
               : "Unable to load events."
           );
         }
       } finally {
-        if (isActive) {
-          setEventsLoading(false);
+        if (active) {
+          setLoading(false);
         }
       }
     }
 
-    void loadEvents();
+    loadEvents();
 
     return () => {
-      isActive = false;
+      active = false;
     };
   }, []);
 
   return (
     <div className="overflow-hidden">
-      {/* HERO SECTION WITH MUGHAL ARCH & FLASHING GOLD ENERGY */}
+      {/* HERO SECTION */}
       <section className="relative min-h-[92vh] flex items-center justify-center text-center section-container py-14">
-
-        {/* Ornate Mughal / Jharokha Arch Backdrop */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-4 md:inset-x-12 top-6 bottom-6 max-w-5xl mx-auto flex items-center justify-center"
@@ -110,7 +107,6 @@ export default function Home() {
           </svg>
         </div>
 
-        {/* Central Glowing Stage Aura */}
         <div
           aria-hidden="true"
           className="absolute w-[28rem] h-[28rem] rounded-full bg-gradient-to-tr from-ignitia-magenta/25 via-ignitia-gold/20 to-ignitia-teal/20 blur-[110px] animate-pulseGlow"
@@ -122,31 +118,23 @@ export default function Home() {
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="relative z-10 max-w-4xl px-4"
         >
-          {/* Official Ignitia Flame Emblem */}
           <div className="flex justify-center mb-9 mt-2">
             <IgnitiaLogo size="xl" withHalo animated />
           </div>
 
-          {/* Festive Pill Badge */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.25 }}
             className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-ignitia-gold/45 bg-black/50 backdrop-blur-md shadow-gold mb-7"
           >
-            <Sparkles
-              size={14}
-              className="text-ignitia-goldLight animate-twinkle"
-            />
+            <Sparkles size={14} className="text-ignitia-goldLight animate-twinkle" />
 
             <span className="text-ignitia-goldLight uppercase tracking-[0.35em] text-[11px] md:text-xs font-semibold">
               The Celebration Begins · 18–19 Dec 2026
             </span>
 
-            <Sparkles
-              size={14}
-              className="text-ignitia-goldLight animate-twinkle"
-            />
+            <Sparkles size={14} className="text-ignitia-goldLight animate-twinkle" />
           </motion.div>
 
           <h1 className="font-display text-4xl sm:text-6xl md:text-8xl font-black gold-text leading-[1.08] tracking-wide">
@@ -174,25 +162,20 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Stage Quick Facts */}
           <div className="mt-12 inline-flex flex-wrap justify-center items-center gap-x-8 gap-y-3 px-6 py-3 rounded-2xl bg-black/45 border border-ignitia-gold/20 backdrop-blur-md text-xs text-white/70">
             <span className="flex items-center gap-2">
               <Calendar size={14} className="text-ignitia-gold" />
               Dec 18–19, 2026
             </span>
 
-            <span className="hidden sm:inline text-ignitia-gold/40">
-              ✦
-            </span>
+            <span className="hidden sm:inline text-ignitia-gold/40">✦</span>
 
             <span className="flex items-center gap-2">
               <MapPin size={14} className="text-ignitia-magenta" />
               PSIT Campus, Kanpur
             </span>
 
-            <span className="hidden sm:inline text-ignitia-gold/40">
-              ✦
-            </span>
+            <span className="hidden sm:inline text-ignitia-gold/40">✦</span>
 
             <span className="flex items-center gap-2 text-ignitia-goldLight font-semibold">
               <Sparkles size={14} className="text-ignitia-teal" />
@@ -202,10 +185,9 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ANIMATED FESTIVE MARQUEE */}
       <FestiveMarquee />
 
-      {/* ABOUT INTRODUCTION */}
+      {/* ABOUT */}
       <section className="section-container py-24 text-center">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -215,7 +197,6 @@ export default function Home() {
           className="glass-card flash-sheen rounded-3xl p-8 md:p-14 max-w-5xl mx-auto relative overflow-hidden"
         >
           <div className="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-ignitia-magenta/20 blur-3xl pointer-events-none" />
-
           <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-ignitia-teal/20 blur-3xl pointer-events-none" />
 
           <p className="text-ignitia-goldLight tracking-[0.4em] text-xs font-semibold uppercase mb-4">
@@ -229,14 +210,14 @@ export default function Home() {
           <FestiveDivider />
 
           <p className="max-w-3xl mx-auto text-white/70 leading-8 text-sm md:text-base">
-            From high-stakes algorithmic battles and futuristic AI showcases
-            to electrifying Indo-disco cultural nights, Ignitia unites fearless
+            From high-stakes algorithmic battles and futuristic AI showcases to
+            electrifying Indo-disco cultural nights, Ignitia unites fearless
             creators, artists, and performers under one blazing golden sky.
           </p>
         </motion.div>
       </section>
 
-      {/* CATEGORIES */}
+      {/* CATEGORIES - STATIC PRESENTATION DATA */}
       <section className="section-container py-14">
         <div className="text-center mb-14">
           <p className="text-ignitia-gold tracking-[0.4em] text-xs uppercase font-semibold mb-3">
@@ -264,12 +245,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED EVENTS - FETCHED FROM POSTGRESQL */}
+      {/* FEATURED EVENTS - NOW FROM DATABASE */}
       <section className="section-container py-20">
         <div className="flex justify-between items-end mb-12 gap-4 flex-wrap">
           <div>
             <p className="text-ignitia-gold tracking-[0.4em] text-xs uppercase font-semibold mb-3">
-              Don't Miss Out
+              Don&apos;t Miss Out
             </p>
 
             <h2 className="font-display text-3xl md:text-5xl gold-text">
@@ -285,28 +266,34 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {eventsLoading ? (
-            <p className="text-white/60 col-span-full text-center py-12">
-              Loading featured events...
-            </p>
-          ) : eventsError ? (
-            <p className="text-rose-300 col-span-full text-center py-12">
-              {eventsError}
-            </p>
-          ) : events.length === 0 ? (
-            <p className="text-white/60 col-span-full text-center py-12">
-              No featured events available.
-            </p>
-          ) : (
-            events.slice(0, 3).map((event) => (
+        {loading && (
+          <p className="text-center text-white/60 py-12">
+            Loading featured events...
+          </p>
+        )}
+
+        {!loading && error && (
+          <p className="text-center text-rose-300 py-12">
+            {error}
+          </p>
+        )}
+
+        {!loading && !error && events.length === 0 && (
+          <p className="text-center text-white/50 py-12">
+            No events are available right now.
+          </p>
+        )}
+
+        {!loading && !error && events.length > 0 && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {events.slice(0, 3).map((event) => (
               <EventCard key={event.id} event={event} />
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* POSTER GALLERY */}
+      {/* POSTER GALLERY - STATIC IMAGES */}
       <section className="section-container py-20 pb-28">
         <div className="text-center mb-12">
           <p className="text-ignitia-gold tracking-[0.4em] text-xs uppercase font-semibold mb-3">

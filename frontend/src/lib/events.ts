@@ -1,11 +1,12 @@
 
 import { apiFetch } from "./api";
-import type { FestEvent } from "../types";
+import type { EventCategory, FestEvent } from "../types";
 
+// Structure returned by PostgreSQL through the backend API.
 interface EventRow {
   id: string;
   title: string;
-  category: FestEvent["category"];
+  category: EventCategory;
   description: string;
   date: string;
   time: string;
@@ -16,6 +17,7 @@ interface EventRow {
   highlights: string[];
 }
 
+// Convert database field names into frontend field names.
 function mapEvent(row: EventRow): FestEvent {
   return {
     id: row.id,
@@ -27,16 +29,21 @@ function mapEvent(row: EventRow): FestEvent {
     venue: row.venue,
     fee: Number(row.fee),
     teamSize: row.team_size,
-    image: row.image,
-    highlights: row.highlights ?? [],
+    image: row.image || "",
+    highlights: Array.isArray(row.highlights)
+      ? row.highlights
+      : [],
   };
 }
 
+// Fetch all events from PostgreSQL.
 export async function fetchEvents(): Promise<FestEvent[]> {
   const rows = await apiFetch<EventRow[]>("/events");
+
   return rows.map(mapEvent);
 }
 
+// Fetch one event using its ID.
 export async function fetchEventById(
   id: string
 ): Promise<FestEvent> {
